@@ -1,2 +1,5 @@
-import {Poppins} from 'next/font/google';
+import {Arimo} from 'next/font/google';
 
+export const arimo = Arimo({
+  subsets: ["latin"]
+})
