@@ -34,7 +34,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={`page-bg`}>
         <>
-          <div className={`min-h-dvh flex flex-col`}>
+          <div className={`min-h-dvh flex flex-col transition-all ease-out`}>
             <Navbar />
             {children}
           </div>
