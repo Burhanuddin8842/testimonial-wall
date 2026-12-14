@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/home/Navbar";
+import { arimo } from "@/Fonts/Arimo";
+import { BitcountGridDouble } from "@/Fonts/Bitcount_Grid_Double";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yoursite.com"), // change
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
 
 // Mobile browser settings
 export const viewport: Viewport = {
-  themeColor: "#ffffff", // change: color of the browser bar on phones
+  themeColor: "#f8f9fb", // matches the page background
   width: "device-width",
   initialScale: 1,
 };
@@ -31,14 +33,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${arimo.variable} ${BitcountGridDouble.variable}`}
+    >
       <body className={`page-bg`}>
-        <>
-          <div className={`min-h-dvh flex flex-col transition-all ease-out`}>
-            <Navbar />
-            {children}
-          </div>
-        </>
+        <div className="flex min-h-dvh flex-col">
+          <Navbar />
+          {children}
+        </div>
       </body>
     </html>
   );

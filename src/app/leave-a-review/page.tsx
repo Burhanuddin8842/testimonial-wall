@@ -1,19 +1,12 @@
 import Form from "@/components/leave-a-review/Form";
 import Header from "@/components/leave-a-review/Header";
 
-
 const page = () => {
   return (
-    <>
-      <div className={`p-3 m-3 flex-1 grid grid-cols-2`}>
-        <header className={`col-span-1 flex flex-col justify-center`}>
-          <Header />
-        </header>
-        <main className={`col-span-1 flex flex-col justify-center`}>
-          <Form />
-        </main>
-      </div>
-    </>
+    <main className="mx-auto grid w-full max-w-6xl flex-1 items-center gap-12 px-6 py-16 lg:grid-cols-2 lg:gap-16">
+      <Header />
+      <Form />
+    </main>
   );
 };
 

@@ -1,9 +1,84 @@
 @import "tailwindcss";
+
+/*
+ * Design tokens.
+ * Two typefaces only: Bitcount (display voice, headlines only) and Arimo (everything else).
+ * Each size step carries its own line-height and tracking: large text is set tight,
+ * small text is set loose, so one letter-spacing value is never applied to every size.
+ */
+@theme inline {
+  --font-sans: var(--font-arimo), system-ui, sans-serif;
+  --font-display: var(--font-bitcount), var(--font-arimo), system-ui, sans-serif;
+
+  /* Display: one per page, the h1 */
+  --text-display: clamp(2.75rem, 1.5rem + 4.5vw, 5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+
+  /* Lead: the paragraph that sits under a display heading */
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-lead--letter-spacing: 0;
+
+  /* Wordmark in the navbar */
+  --text-wordmark: 1.125rem;
+  --text-wordmark--line-height: 1.2;
+  --text-wordmark--letter-spacing: -0.015em;
+
+  /* Form labels, legends */
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.005em;
+
+  /* Small uppercase kicker above headings */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  --color-ink: #0b0b0f;
+  --color-muted: #5b5b66;
+  --color-accent: var(--color-purple-600);
+  --color-canvas: #f8f9fb;
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-optical-sizing: auto;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
 .page-bg {
-    min-height: 100dvh;
-    background-color: #f8f9fb;
-    background-image:
-            radial-gradient(ellipse 45% 40% at 85% 40%, rgba(167, 139, 250, 0.18), transparent 70%),
-            radial-gradient(ellipse 40% 35% at 5% 95%, rgba(250, 220, 120, 0.25), transparent 70%);
-    background-attachment: fixed; /* glows stay put while you scroll */
+  min-height: 100dvh;
+  background-color: var(--color-canvas);
+  background-image:
+    radial-gradient(ellipse 45% 40% at 85% 40%, rgba(167, 139, 250, 0.18), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 5% 95%, rgba(250, 220, 120, 0.25), transparent 70%);
+  background-attachment: fixed; /* glows stay put while you scroll */
+}
+
+/* Reduced motion keeps colour/shadow feedback but drops scale and movement */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-property: color, background-color, border-color, box-shadow, opacity !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background-color: var(--color-canvas) !important;
+    backdrop-filter: none !important;
+  }
 }

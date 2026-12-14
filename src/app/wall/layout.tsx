@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Leave a review",
+  title: "Wall",
 };
 
-export default function LeaveAReviewLayout({
+export default function WallLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
