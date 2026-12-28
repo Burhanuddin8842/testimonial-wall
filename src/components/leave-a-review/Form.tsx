@@ -1,3 +1,4 @@
+import { submitForm } from "./action";
 import Radio from "./Radio";
 
 const label = "mb-2 block text-label font-semibold text-ink";
@@ -5,12 +6,12 @@ const label = "mb-2 block text-label font-semibold text-ink";
 const field =
   "w-full rounded-lg border border-gray-200 bg-gray-50 px-3.5 py-2.5 text-base text-ink placeholder:text-gray-400 transition-[border-color,background-color,box-shadow] duration-150 ease-out hover:border-gray-300 focus:border-accent focus:bg-white focus:outline-none focus:ring-4 focus:ring-purple-600/15";
 
-const ratings = [5, 4, 3, 2, 1];
+const ratings = [1, 2, 3, 4, 5];
 
 const Form = () => {
   return (
     <div className="rounded-2xl border border-black/5 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)] sm:p-8">
-      <form action="" className="grid gap-6 sm:grid-cols-2">
+      <form action={submitForm} className="grid gap-6 sm:grid-cols-2">
         <div>
           <label htmlFor="your_name" className={label}>
             Your name
