@@ -1,3 +1,4 @@
+'use client';
 import { submitForm } from "./action";
 import Radio from "./Radio";
 
@@ -9,6 +10,7 @@ const field =
 const ratings = [1, 2, 3, 4, 5];
 
 const Form = () => {
+  
   return (
     <div className="rounded-2xl border border-black/5 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.12)] sm:p-8">
       <form action={submitForm} className="grid gap-6 sm:grid-cols-2">
