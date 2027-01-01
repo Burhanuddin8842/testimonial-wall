@@ -10,7 +10,7 @@ const Header = () => {
         How was it working together?
       </h1>
 
-      <p className="mt-6 max-w-md text-lead text-muted">
+      <p className="mt-6 max-w-md text-lead text-muted-foreground">
         Honest feedback helps future clients know what to expect. A few
         thoughtful sentences are more than enough.
       </p>
