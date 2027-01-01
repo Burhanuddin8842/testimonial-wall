@@ -3,6 +3,10 @@ import "./globals.css";
 import Navbar from "@/components/home/Navbar";
 import { arimo } from "@/Fonts/Arimo";
 import { BitcountGridDouble } from "@/Fonts/Bitcount_Grid_Double";
+import { Figtree } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const figtree = Figtree({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yoursite.com"), // change
@@ -36,7 +40,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${arimo.variable} ${BitcountGridDouble.variable}`}
+      className={cn(arimo.variable, BitcountGridDouble.variable, "font-sans", figtree.variable)}
     >
       <body className={`page-bg`}>
         <div className="flex min-h-dvh flex-col">

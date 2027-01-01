@@ -1,6 +1,7 @@
 'use server';
 import axios from "axios";
-import {z} from "zod";
+import { z } from "zod";
+import { toast } from "../ui/toast";
 
 export const submitForm = async (formData: FormData) => {
     const formDataSchema = z.object({
@@ -18,8 +19,9 @@ export const submitForm = async (formData: FormData) => {
     })
     if (!parsedData.success) {
         throw new Error("Invalid form data");
-    }else {
+    } else {
         const sendDB = await axios.post("http://localhost:3000/api/leave-a-review", parsedData.data);
-        console.log("Response from server:", sendDB.data);
+        const res = await sendDB.data;
+        console.log(res);
     }
 }
