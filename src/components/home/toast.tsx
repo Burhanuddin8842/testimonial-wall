@@ -491,12 +491,12 @@ export function Toast({ subject, message }: ToastProps) {
           opacity: 0,
           transform: `translate3d(0, ${ENTER_OFFSET_PX}px, 0) scale(0.96)`,
         }}
-        className="glass pointer-events-auto relative w-full max-w-sm touch-none overflow-hidden rounded-2xl border border-white/70 bg-white/75 p-4 text-ink shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_4px_16px_-4px_rgba(11,11,15,0.1),0_20px_44px_-16px_rgba(11,11,15,0.18)] backdrop-blur-xl backdrop-saturate-150 select-none contrast-more:border-ink/40 contrast-more:bg-white contrast-more:backdrop-blur-none"
+        className="glass pointer-events-auto relative w-full max-w-sm touch-none overflow-hidden rounded-2xl border border-white/70 bg-white/75 p-4 text-ink shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_4px_16px_-4px_rgba(11,11,15,0.1),0_20px_44px_-16px_rgba(11,11,15,0.18)] backdrop-blur-xl backdrop-saturate-150 select-none contrast-more:border-ink/40 contrast-more:bg-white contrast-more:backdrop-blur-none dark:border-white/12 dark:bg-[#181a24]/80 dark:shadow-[0_1px_0_rgba(255,255,255,0.09)_inset,0_8px_24px_-6px_rgba(0,0,0,0.45),0_24px_48px_-16px_rgba(0,0,0,0.65)] dark:contrast-more:bg-[#161821]"
       >
         <div className="flex items-start gap-3">
           <span
             aria-hidden
-            className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent shadow-[0_0_0_3px_rgba(147,51,234,0.15)]"
+            className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent shadow-[0_0_0_3px_rgba(147,51,234,0.15)] dark:shadow-[0_0_0_3px_rgba(183,148,255,0.22)]"
           />
 
           <div className="min-w-0 flex-1">
@@ -512,7 +512,7 @@ export function Toast({ subject, message }: ToastProps) {
             type="button"
             onClick={() => triggerDismiss(0)}
             aria-label="Dismiss notification"
-            className="-mt-1 -mr-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink/60 transition-[background-color,color,transform] duration-100 ease-out hover:bg-black/6 hover:text-ink active:scale-[0.92] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="-mt-1 -mr-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-ink/60 transition-[background-color,color,transform] duration-100 ease-out hover:bg-black/6 hover:text-ink active:scale-[0.92] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:hover:bg-white/10"
           >
             <BiX aria-hidden className="text-lg" />
           </button>

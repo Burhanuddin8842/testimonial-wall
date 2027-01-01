@@ -8,6 +8,7 @@ export async function POST(req: Request) {
         await   connectDB();
         const sendReview = await Review.create({ name, role, rating, review });
         return Response.json({
+            errType: 'dbSuccess',
             state: true,
             message: "Review submitted successfully",
             data: sendReview,
@@ -15,8 +16,10 @@ export async function POST(req: Request) {
     } catch (error) {
         console.error("Failed to submit review:", error);
         return Response.json({
+            errType: 'dbFailure',
             state: false,
-            message: "Failed to submit review",
+            message: `Failed to submit review. Please try again later. Error: ${error}`,
+            data: null,
         }, { status: 500 });
     }
 

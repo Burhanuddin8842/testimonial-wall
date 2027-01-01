@@ -23,13 +23,13 @@ const Page = () => {
         <div className="mt-10 flex flex-wrap items-center gap-3">
           <Link
             href="/wall"
-            className={`${button} bg-ink text-white hover:bg-black/80`}
+            className={`${button} bg-ink text-ink-inverse hover:bg-ink/82`}
           >
             Explore the wall <BiChevronRight className={chevron} />
           </Link>
           <Link
             href="/leave-a-review"
-            className={`${button} border border-black/15 text-ink hover:bg-black/5`}
+            className={`${button} border border-black/15 text-ink hover:bg-black/5 dark:border-white/16 dark:hover:bg-white/10`}
           >
             Leave a review <BiChevronRight className={chevron} />
           </Link>
